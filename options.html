@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Account Picker settings</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 system-ui, -apple-system, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 32px; }
+  p { margin: 4px 0 8px; color: GrayText; }
+  label { display: block; font-weight: 600; margin-top: 12px; }
+  input, select, textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-weight: 400; padding: 6px 8px; }
+  textarea { font: 12px/1.5 ui-monospace, monospace; }
+  #accounts { height: 12em; }
+  #rules { height: 12em; }
+  fieldset.group { border: 1px solid #8884; border-radius: 10px; margin: 12px 0; padding: 4px 16px 16px; }
+  legend { font-weight: 700; padding: 0 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .remove { margin-top: 12px; }
+  #open button { margin: 0 6px 6px 0; }
+  .chip { display: inline-block; margin: 0 6px 6px 0; padding: 1px 8px; border-radius: 999px; background: #8882; }
+  .bar { position: sticky; bottom: 0; display: flex; gap: 8px; align-items: center; padding: 12px 0; margin: 24px 0 32px; background: Canvas; }
+  #status[data-error] { color: #dc2626; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Account Picker</h1>
+<p>Order it checks: rules → bookmark folder → tab group → page you clicked from. First match wins.</p>
+
+<h2><label for="accounts" style="margin:0">Accounts</label></h2>
+<p>The Google accounts you're signed in to in this Chrome profile, one per line. Start here. The order is the chooser's order, so the first nine get keys 1–9. Sign-in order in Chrome doesn't matter.</p>
+<textarea id="accounts" spellcheck="false"></textarea>
+
+<h2>Tab groups</h2>
+<p>A Google link opened in a tab group, or bookmarked in a folder, with one of these names opens as the account you pick here.
+  “Ask me” shows the chooser instead.</p>
+<p id="open"></p>
+<div id="groups"></div>
+<button id="add" type="button">Add a group</button>
+
+<template id="group">
+  <fieldset class="group">
+    <legend></legend>
+    <label>Tab group or bookmark folder names, separated by commas
+      <input name="aliases" placeholder="Acme, Acme Corp" spellcheck="false"></label>
+    <div class="two">
+      <label>Analytics, Search Console, Tag Manager, Ads, Looker <select name="data"></select></label>
+      <label>Gmail, Calendar, Drive, Docs, Meet <select name="work"></select></label>
+    </div>
+    <label>Also for links clicked on these sites (optional)
+      <input name="sites" placeholder="acme.com, app.asana.com" spellcheck="false"></label>
+    <button class="remove" type="button">Remove this group</button>
+  </fieldset>
+</template>
+
+<h2><label for="rules" style="margin:0">Rules</label></h2>
+<p><code>fragment =&gt; account email or group name</code>, one per line. These beat everything above. “Remember” in the chooser adds lines here.</p>
+<textarea id="rules" spellcheck="false"></textarea>
+
+<div class="bar">
+  <button id="save" type="button">Save</button>
+  <button id="export" type="button">Export</button>
+  <button id="import" type="button">Import</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <span id="status" role="status"></span>
+</div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

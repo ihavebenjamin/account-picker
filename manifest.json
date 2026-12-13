@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Account Picker",
+  "version": "0.2.0",
+  "description": "Opens Google links as the right Google account for the tab group or bookmark folder you're in, or asks which one.",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["webNavigation", "tabs", "bookmarks", "tabGroups", "storage"],
+  "action": { "default_title": "Open this Google page as another account", "default_icon": { "16": "icon16.png", "32": "icon32.png" } },
+  "options_page": "options.html"
+}
